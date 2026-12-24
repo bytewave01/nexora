@@ -1,0 +1,45 @@
+{
+  "name": "nexora",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:rpc": "node scripts/verify-rpc.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.49.1",
+    "@tanstack/react-query": "5.66.0",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "lucide-react": "0.475.0",
+    "next": "15.3.9",
+    "qrcode.react": "4.2.0",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "tailwind-merge": "3.0.1",
+    "viem": "2.23.5",
+    "wagmi": "2.14.11",
+    "zod": "3.24.2"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "3.2.0",
+    "@tailwindcss/postcss": "4.0.9",
+    "@types/node": "22.13.4",
+    "@types/react": "19.0.10",
+    "@types/react-dom": "19.0.4",
+    "eslint": "9.21.0",
+    "eslint-config-next": "15.3.9",
+    "tailwindcss": "4.0.9",
+    "typescript": "5.7.3",
+    "vitest": "3.0.6"
+  },
+  "overrides": {
+    "nanoid": "3.3.11"
+  }
+}
