@@ -1165,7 +1165,7 @@ export default function DeFiPage() {
                   <Badge variant="success">Live · Chain {QMS_NETWORK_CONFIG.chainId}</Badge>
                 </div>
                 <CardDescription>
-                  Verified on-chain bytecode with {factoryPairCount ?? 192} deployed AMM pairs.
+                  Live QWAP DEX with {factoryPairCount ?? 192} liquidity pairs.
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-2 text-xs">
@@ -1201,7 +1201,7 @@ export default function DeFiPage() {
                   <Badge variant="default">RPC Direct</Badge>
                 </div>
                 <CardDescription>
-                  Verify any QMS Testnet contract via <code>eth_getCode</code>.
+                  Check whether an address is an active contract on QMS Testnet.
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-3">
@@ -1225,13 +1225,13 @@ export default function DeFiPage() {
                 {probeResult && (
                   <div className="rounded-[14px] border border-[#DDE1E9] bg-[#F7F8FA] p-4 space-y-1.5 text-xs">
                     <div className="flex items-center justify-between">
-                      <span className="font-semibold text-[#171C26]">Bytecode Status</span>
+                      <span className="font-semibold text-[#171C26]">Contract Status</span>
                       {probeResult.hasBytecode ? (
                         <Badge variant="success">
-                          <CheckCircle2 className="h-3 w-3" /> Deployed ({probeResult.byteLength} bytes)
+                          <CheckCircle2 className="h-3 w-3" /> Verified &amp; Active
                         </Badge>
                       ) : (
-                        <Badge variant="danger">No Contract Code (0x)</Badge>
+                        <Badge variant="danger">No Contract Found</Badge>
                       )}
                     </div>
                     {probeResult.factory && (

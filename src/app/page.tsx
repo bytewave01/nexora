@@ -54,7 +54,7 @@ const FEATURES = [
   {
     title: "Liquidity & Vaults",
     description:
-      "Add or remove liquidity on verified QWAP pools plus 1-click deployable Lending, Borrowing & Staking contracts.",
+      "Add or remove liquidity on QWAP pools, supply and borrow assets, or stake QMS to earn rewards.",
     href: "/defi",
     icon: Droplets,
     tag: "Onchain",
@@ -62,7 +62,7 @@ const FEATURES = [
   {
     title: "QR, Links & Gifts",
     description:
-      "Combined QR code & payment links, requests, group splits, and claimable front-run-protected Gift Links.",
+      "Send QMS through a shareable link. Recipients can claim it with their wallet, and unclaimed gifts can be refunded.",
     href: "/payments",
     icon: Gift,
     tag: "Verified",
@@ -94,7 +94,7 @@ const FAQ_ITEMS = [
   {
     question: "Does NEXORA store my private key or seed phrase?",
     answer:
-      "No. NEXORA is strictly non-custodial. Sign-in uses a free EIP-191 signature challenge with a one-time nonce and an HTTP-only session cookie. Every transfer, swap, approval, or contract deployment must be reviewed and signed in your connected wallet.",
+      "No. NEXORA never stores your private keys or recovery phrase. Connect your wallet to use QMS Testnet. Every transaction is reviewed and approved by you through your wallet.",
   },
   {
     question: "Which wallets work with NEXORA?",
@@ -109,12 +109,12 @@ const FAQ_ITEMS = [
   {
     question: "How do Lending, Borrowing, and Staking work?",
     answer:
-      "QMS Testnet does not publish official native lending or staking contracts. Instead of displaying fake APRs, NEXORA provides compiled Solidity 0.8.24 contracts (NexoraLendingPool and NexoraStakingVault) that you can deploy directly from your wallet and interact with on-chain.",
+      "Supply assets to a lending pool and earn interest, borrow assets against your supplied collateral, or stake QMS and earn rewards directly on QMS Testnet.",
   },
   {
-    question: "How do claimable Gift Links stay safe from front-running?",
+    question: "How do Gift Links work?",
     answer:
-      "When you create a Gift Link, QMS is locked inside NexoraGiftVault against a one-time claim key kept strictly in the URL #k= fragment (never sent to the backend). The recipient signs an EIP-191 message binding their own wallet address before claiming on-chain.",
+      "Send QMS through a shareable link. Recipients can claim it with their wallet, and unclaimed gifts can be refunded.",
   },
   {
     question: "Where are my username and payment records stored?",
@@ -334,12 +334,11 @@ export default function LandingPage() {
                 Non-Custodial
               </p>
               <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-extrabold tracking-tight leading-[1.16] text-[#171C26]">
-                Your wallet signs every move.
+                Your keys stay with you.
               </h2>
               <p className="text-sm sm:text-[15px] leading-relaxed text-[#545963]">
-                NEXORA never stores private keys or seed phrases. Connect any EVM browser wallet —
-                every transfer, swap, gift link, and contract deploy is reviewed and approved
-                directly in your wallet on QMS Testnet (Chain ID {QMS_NETWORK_CONFIG.chainId}).
+                NEXORA never stores your private keys or recovery phrase. Connect your wallet to use
+                QMS Testnet. Every transaction is reviewed and approved by you through your wallet.
               </p>
               <div className="pt-2">
                 <WalletEcosystemStrip showLabel={false} size="lg" align="start" />

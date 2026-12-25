@@ -192,7 +192,7 @@ export default function DashboardPage() {
                 <span className="ml-1 text-xs font-semibold text-[#545963]">Gwei</span>
               )}
             </div>
-            <p className="mt-1 text-xs text-[#545963]">Live from eth_gasPrice</p>
+            <p className="mt-1 text-xs text-[#545963]">Current network gas fee</p>
           </Card>
 
           <Card className="p-5">

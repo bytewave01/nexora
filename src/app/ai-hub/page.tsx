@@ -213,7 +213,7 @@ export default function AiHubPage() {
           explorerUrl: getExplorerAddressUrl(addr),
           summary: [
             { label: "Address", value: addr },
-            { label: "Type", value: isContract ? `Smart Contract (${((code!.length - 2) / 2)} bytes)` : "EOA Wallet" },
+            { label: "Type", value: isContract ? "Smart Contract" : "Wallet Address" },
             { label: "Live Balance", value: `${formatEther(balance)} QMS` },
             { label: "Nonce / Tx Count", value: String(txCount) },
           ],

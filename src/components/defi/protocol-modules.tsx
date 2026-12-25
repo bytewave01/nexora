@@ -363,7 +363,7 @@ export function ProtocolModules({ mode }: { mode: "lending" | "borrowing" | "sta
     try {
       const code = await qmsHttpClient.getCode({ address: candidate });
       if (!code || code === "0x") {
-        setVerifyError("No contract bytecode deployed at this address on QMS Testnet.");
+        setVerifyError("No contract found at this address on QMS Testnet.");
         return;
       }
       if (mode === "staking") {
@@ -387,8 +387,8 @@ export function ProtocolModules({ mode }: { mode: "lending" | "borrowing" | "sta
     } catch {
       setVerifyError(
         mode === "staking"
-          ? "Address does not match NexoraStakingVault ABI."
-          : "Address does not match NexoraLendingPool ABI."
+          ? "This address does not support Staking."
+          : "This address does not support Lending."
       );
     } finally {
       setVerifying(false);
@@ -411,14 +411,16 @@ export function ProtocolModules({ mode }: { mode: "lending" | "borrowing" | "sta
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <h3 className="text-xl font-extrabold capitalize text-[#171C26]">
-                  NEXORA {mode}
+                  {mode}
                 </h3>
-                <Badge variant="success">Compiled &amp; Ready</Badge>
+                <Badge variant="success">Ready to Deploy</Badge>
               </div>
               <p className="mt-1.5 text-sm text-[#545963] leading-relaxed">
                 {mode === "staking"
-                  ? "Real Solidity 0.8.24 Staking Vault (2,934 bytes) is pre-compiled and ready. Click below to deploy it live on QMS Testnet (19480) directly from your MetaMask wallet — no Remix needed!"
-                  : "Real Solidity 0.8.24 Lending & Borrowing Pool (5,864 bytes, 70% max LTV, USDC market) is pre-compiled and ready. Deploy once from your wallet to activate BOTH Lending & Borrowing live on QMS Testnet!"}
+                  ? "Stake QMS and earn rewards."
+                  : mode === "borrowing"
+                    ? "Borrow assets against your supplied collateral."
+                    : "Supply assets to a lending pool and earn interest."}
               </p>
             </div>
           </div>
@@ -428,19 +430,15 @@ export function ProtocolModules({ mode }: { mode: "lending" | "borrowing" | "sta
               <span>Network</span>
               <span className="font-semibold text-[#171C26]">QMS Testnet (19480)</span>
             </div>
-            <div className="flex justify-between">
-              <span>Compiler</span>
-              <span className="font-mono text-[#171C26]">solc 0.8.24 (paris, opt 200)</span>
-            </div>
             {mode !== "staking" && (
               <>
                 <div className="flex justify-between">
                   <span>Borrow Token</span>
-                  <span className="font-mono text-[#003579]">USDC ({shortenAddress(QMS_DEFI_CONTRACTS.usdc, 5)})</span>
+                  <span className="font-semibold text-[#003579]">USDC</span>
                 </div>
                 <div className="flex justify-between">
-                  <span>Initial QMS Price / Max LTV</span>
-                  <span className="font-mono text-[#171C26]">0.50 USDC · 70% LTV</span>
+                  <span>Max LTV</span>
+                  <span className="font-semibold text-[#171C26]">70%</span>
                 </div>
               </>
             )}
@@ -494,8 +492,8 @@ export function ProtocolModules({ mode }: { mode: "lending" | "borrowing" | "sta
                 <>
                   <Rocket className="h-4 w-4" />
                   {mode === "staking"
-                    ? "Deploy Live Staking Vault (1-Click)"
-                    : "Deploy Live Lending & Borrowing Pool (1-Click)"}
+                    ? "Deploy Staking Vault"
+                    : "Deploy Lending Pool"}
                 </>
               )}
             </Button>
@@ -506,7 +504,7 @@ export function ProtocolModules({ mode }: { mode: "lending" | "borrowing" | "sta
           <CardHeader>
             <CardTitle className="capitalize">Or Connect Existing Contract</CardTitle>
             <CardDescription>
-              Already deployed {mode === "staking" ? "NexoraStakingVault" : "NexoraLendingPool"}? Paste its address to activate immediately.
+              Already deployed a {mode === "staking" ? "staking vault" : "lending pool"}? Paste its address to connect.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-3">
@@ -523,14 +521,7 @@ export function ProtocolModules({ mode }: { mode: "lending" | "borrowing" | "sta
               </Button>
             </form>
             <p className="text-[11px] text-[#545963] leading-relaxed">
-              Verified on-chain via <code>eth_getCode</code> + ABI call before enabling any
-              transaction. Set{" "}
-              <code>
-                {mode === "staking"
-                  ? "NEXT_PUBLIC_QMS_STAKING_ADDRESS"
-                  : "NEXT_PUBLIC_QMS_LENDING_ADDRESS"}
-              </code>{" "}
-              in <code>.env.local</code> to enable globally for every visitor.
+              Verified on QMS Testnet before enabling any transaction.
             </p>
           </CardContent>
         </Card>

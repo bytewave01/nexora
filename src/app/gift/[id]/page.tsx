@@ -119,7 +119,7 @@ export default function GiftClaimPage() {
       return;
     }
     if (!secretKey || !vaultAddress || !giftId || !gift) {
-      setError("Gift claim secret is missing from URL (#k=…). Open the full original link.");
+      setError("This gift link is incomplete. Please open the full original link.");
       return;
     }
     try {
@@ -225,8 +225,8 @@ export default function GiftClaimPage() {
                 </div>
               ) : !secretKey ? (
                 <div className="rounded-[12px] border border-amber-200 bg-amber-50 p-3.5 text-xs text-amber-800">
-                  Missing secret key fragment (<code>#k=…</code>) in URL. Ask the sender to copy
-                  and resend the complete gift link.
+                  This gift link is incomplete. Ask the sender to copy and share the full link
+                  again.
                 </div>
               ) : (
                 <Button

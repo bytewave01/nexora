@@ -249,14 +249,14 @@ export function GiftLinksTab() {
     try {
       const code = await qmsHttpClient.getCode({ address: customAddr.trim() as Address });
       if (!code || code === "0x") {
-        setVerifyErr("No contract bytecode deployed at this address.");
+        setVerifyErr("No contract found at this address.");
         return;
       }
       window.localStorage.setItem(GIFT_VAULT_STORAGE_KEY, customAddr.trim());
       setVaultAddr(customAddr.trim() as Address);
       setCustomAddr("");
     } catch {
-      setVerifyErr("Failed to verify contract bytecode.");
+      setVerifyErr("Could not verify this contract address.");
     } finally {
       setVerifying(false);
     }
@@ -334,15 +334,13 @@ export function GiftLinksTab() {
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <h3 className="text-xl font-extrabold text-[#171C26]">
-                  Claimable Gift Links
+                  Gift Links
                 </h3>
-                <Badge variant="success">Compiled &amp; Ready</Badge>
+                <Badge variant="success">Ready</Badge>
               </div>
               <p className="mt-1.5 text-sm text-[#545963] leading-relaxed">
-                Lock real native <strong>QMS</strong> inside a non-custodial escrow contract and
-                share a secret gift link. The second person opens the link,{" "}
-                <strong>signs with their wallet</strong>, and claims the QMS directly — front-run
-                protected! Unclaimed gifts can be refunded anytime.
+                Send QMS through a shareable link. Recipients can claim it with their wallet, and
+                unclaimed gifts can be refunded.
               </p>
             </div>
           </div>
@@ -350,11 +348,11 @@ export function GiftLinksTab() {
           <div className="rounded-[16px] border border-[#DDE1E9] bg-[#F7F8FA] p-4 text-xs space-y-1.5 text-[#545963]">
             <p className="font-semibold text-[#003579] flex items-center gap-1.5">
               <ShieldCheck className="h-4 w-4 text-[#1973E6]" />
-              Zero Server Secret Exposure
+              Private Claim Link
             </p>
             <p>
-              The one-time claim secret stays strictly inside the URL hash fragment (
-              <code>#k=0x...</code>) and is never stored on NEXORA&apos;s servers.
+              Only someone with the full link can claim the gift with their wallet. Unclaimed gifts
+              can be refunded back to your wallet anytime.
             </p>
           </div>
 
@@ -362,7 +360,7 @@ export function GiftLinksTab() {
             <div className="rounded-[14px] border border-[#C7DAFA] bg-[#EEF4FC] px-4 py-3 text-xs flex justify-between items-center text-[#003579]">
               <span className="inline-flex items-center gap-2 font-semibold">
                 {isDeployConfirming && <Loader2 className="h-4 w-4 animate-spin" />}
-                {isDeployConfirming ? "Deploying NexoraGiftVault…" : "Deployed!"}
+                {isDeployConfirming ? "Setting up Gift Links…" : "Ready!"}
               </span>
               <a href={getExplorerTxUrl(deployHash)} target="_blank" rel="noreferrer" className="underline font-semibold">
                 Track Tx ↗
@@ -399,7 +397,7 @@ export function GiftLinksTab() {
           <CardHeader>
             <CardTitle>Connect Existing Gift Vault</CardTitle>
             <CardDescription>
-              Paste a previously deployed <code>NexoraGiftVault</code> address on QMS Testnet.
+              Paste an existing Gift Vault address on QMS Testnet to connect.
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -446,7 +444,8 @@ export function GiftLinksTab() {
           <CardHeader>
             <CardTitle>Create Claimable Gift Link</CardTitle>
             <CardDescription>
-              Lock real QMS on-chain. Anyone with the generated link can sign &amp; claim it.
+              Send QMS through a shareable link. Recipients can claim it with their wallet, and
+              unclaimed gifts can be refunded.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
